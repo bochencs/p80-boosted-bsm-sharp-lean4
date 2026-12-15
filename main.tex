@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\C}{\mathbb C}
+\begin{document}
+\begin{center}
+{\Large\bfseries Bell discrimination with two ancillary photons}\\[5pt]
+{\large A sharp bound for coupling rank at most two}
+\end{center}
+\noindent\textbf{Theorem.} For every finite device with coupling rank at most
+two, every maximally entangled orthonormal basis and every unambiguous rule,
+the uniform-prior success probability is at most $5/8$. A six-mode device
+attains the bound. The Lean 4.35.0 proofs are \texttt{P80.universal} and
+\texttt{P80.Example.achievable}.
+
+\noindent This note formalizes the rank-at-most-two theorem of accepted
+Problem 80 contribution \#857, adapting its determinant and two-click spin
+argument to ordered slots.
+
+\section*{Amplitudes and scoring}
+Let $A,B$ be the two pairs of signal columns in $\C^m$, with
+$[A\ B]^*[A\ B]=I_4$. The two-photon ancilla is a symmetric matrix $C$ with
+$\norm C_F=1$ and $A^*C=B^*C=0$. Set $D=\{i:C_{i,:}\ne0\}$. The coupling
+condition is that $[A_D\ B_D]$ factors through $\C^2$. It constrains the signal
+columns, not the rank of $C$.
+
+For ordered slots $x=(x_1,x_2,x_3,x_4)$ define the shuffle
+\[
+ {\cal S}(T,C)(x)=\sum_{i<j}T_{x_i x_j} C_{x_k x_l},
+ \qquad \{k,l\}=\{1,2,3,4\}\setminus\{i,j\},\quad k<l.
+\]
+For signal columns $a=A_{:,r}$ and $b=B_{:,s}$ the product amplitude is
+$Z_{rs}(x)={\cal S}(ab^T+ba^T,C)(x)/\sqrt{12}$. A number pattern of
+multiplicities $n_i$ has $24/\prod_i n_i!$ orderings. Summing squared
+amplitudes over slots therefore includes the bosonic multiplicities. If both
+indices of $T$ are orthogonal to the ancilla, distinct shuffle terms have zero
+inner product and $\norm{{\cal S}(T,C)}^2=6\norm T_F^2$.
+
+Write $E_j$ for the four orthonormal Bell coefficient matrices and
+$z_j=\sum_{rs}(E_j)_{rs}Z_{rs}$. When the rule declares $j$, all other
+responses vanish. Completeness gives $Z=\overline{E_j}z_j$. Since
+$|\det E_j|=1/2$, the uniform-prior contribution is
+$|z_j|^2/4=|\det Z|/2$. Inconclusive outcomes contribute zero.
+
+\section*{Outside and singular cases}
+Put $d_X=\det(X_D^*X_D)$ and $p=\sqrt{d_A d_B}$. Form $T_X$ from the
+two-row minors of $X$, putting the outside row first and setting inside pairs
+to zero. Expansion on $x\notin D^4$ gives
+\[
+ \det Z(x)=-{\cal S}(T_A,C)(x){\cal S}(T_B,C)(x)/12.
+\]
+Cauchy--Binet gives $\norm{T_X}_F^2=2(1-d_X)$. The shuffle identity and
+Cauchy--Schwarz bound the outside score by
+$\sqrt{(1-d_A)(1-d_B)}/2\le(1-p)/2$.
+If $d_X=0$, every restricted minor vanishes. A nonzero pivot column then
+determines the other column, or the first column is zero. Either way the same
+linear relation holds on one index of every inside $Z$. Thus the entire score
+is at most $1/2$ in this case.
+
+\newpage
+\section*{Coupling capacity and projection}
+Let $u_i$ be the four-component signal row at output $i$. Passivity implies
+$\sum_i |\langle v,u_i\rangle|^2=\norm v^2$. For $i\in D$ the rows lie in
+a common subspace of dimension at most two. Summing this identity over an
+orthonormal basis of that subspace and dropping the outside terms gives
+\[
+ 2(\sqrt{d_A}+\sqrt{d_B})\le \norm{A_D}_F^2+\norm{B_D}_F^2\le2,
+ \qquad p\le1/4.
+\]
+The first inequality follows by expanding each Gram determinant. If the inside
+score $I$ is at most $p$, the total is at most $(1+p)/2\le5/8$.
+The remaining region has $d_A,d_B>0$ and $I>p$.
+
+Choose orthonormal modes spanning the restricted signal columns. They vanish
+off $D$ and are orthogonal to the ancilla. Let $L,R$ have the coordinates of
+the restricted columns of $A,B$ as their respective rows. For each ordered
+tuple let $H$ be the symmetric product-amplitude matrix computed with these
+two modes on both sides, and put $h=(H_{00}/\sqrt2,H_{01},H_{11}/\sqrt2)$.
+The shuffle norm applied to arbitrary linear combinations gives
+\[
+ \sum_x |aH_{00}+bH_{01}+cH_{11}|^2=2|a|^2+|b|^2+2|c|^2.
+\]
+Thus $h$ is a Parseval frame. Inside, $Z=LHR^T$ and
+$|\det Z|=p|\det H|\le p\norm h^2$. If a nonzero linear functional vanishes
+on the selected inside rows $S$, its normalized squared amplitude sums to
+one on the complement. Hence $\sum_S\norm h^2\le2$ and $I\le p$.
+
+To see which splittings survive, write $T=R\operatorname{adj}(L)$ and
+$W=LHL^T$. Then $(\det L)Z=WT^T$. Symmetry of $W$ gives the constraint
+\[
+ -T_{10}Z_{00}+T_{00}Z_{01}-T_{11}Z_{10}+T_{01}Z_{11}=0.
+\]
+On $S$, Bell symmetry sends the coefficients $(a,b,c,d)$ of any such relation
+to $(\bar d,-\bar c,-\bar b,\bar a)$. Substituting $WT^T$ in this second
+relation gives a linear functional on symmetric $W$. Since $L$ is invertible
+and $I>p$, its three coefficients vanish. They say precisely that the columns
+of $T$ are orthogonal and have equal norm. Thus $R^*R$ is proportional to $L^*L$.
+
+\section*{The filtered frame}
+Choose the modes by diagonalizing the sum of the two outer products of the
+restricted $A$ columns. Write $L^*L=\operatorname{diag}(u,ut)$ and
+$R^*R=\operatorname{diag}(v,vt)$ with $0<t\le1$. Bessel's inequality gives
+$u+v\le1$. Put $q=uv\le1/4$ and $F=\operatorname{diag}(1,\sqrt t,t)$.
+Now $p=qt$ and $\norm Z_F^2=2q\norm{Fh}^2$ inside. On $S$ this equals
+$2|\det Z|$, so $2I=q\sum_S\norm{Fh}^2$. Expanding the squared equality as
+a sum of nonnegative terms gives
+\[
+ |h_+|^2=t^2|h_-|^2,\qquad h_+\overline{h_0}=-t h_0\overline{h_-}.
+\]
+
+\newpage
+\section*{One and two ordered clicks}
+Write $r_i$ for the two mode amplitudes at detector $i$, $s_i=\norm{r_i}^2$,
+$w_i=\sum_j|C_{ij}|^2$. Here $w_i$ is half the ancillary mean occupation.
+Choose a unit vector $v_i=(z_i,b_i)\in\mathbb R\times\C$ by
+$s_i v_i=(|r_{i0}|^2-|r_{i1}|^2,2r_{i0}\bar r_{i1})$.
+Then $\sum s_i=2$, $\sum s_i v_i=0$, $\sum w_i=1$. Set $a=-\sum w_i z_i$.
+The spin vector is
+\[
+ J(h)=(|h_+|^2-|h_-|^2,\sqrt2(h_+\bar h_0+h_0\bar h_-)).
+\]
+Its norm is at most $\norm h^2$. In $J(Fh)$ replace the transverse factor
+$\sqrt t$ by $2t/(1+t)\le\sqrt t$. The resulting vector vanishes on $S$.
+Projecting it on the first detector axis and summing gives
+\[
+ 4\sum_{x\notin S}\norm{Fh(x)}^2\ge 4t-2a(1-t^2).
+\]
+For two fixed slots $i,j$, contraction over the last two gives
+\[
+ 12\sum_{k,l}(v_i-v_j)\cdot J(h(i,j,k,l))
+ =4(s_iw_j-s_jw_i)(1-v_i\cdot v_j).
+\]
+The mixed terms cancel because the Pauli operators for $v_i,v_j$ act as
+identity on their respective spinors. Project on the convex combination
+$(v_i+v_j)/2+(z_i-z_j)(v_i-v_j)/4$ and sum. The midpoint contributes one:
+\[
+ \sum_x\norm{J(h(x))}\ge1+G,\qquad
+ 6G=\sum_{ij}s_iw_j(z_i-z_j)(1-v_i\cdot v_j)\ge3a-1.
+\]
+The last step uses $2z_i(v_i\cdot v_j)\le1+z_j$. On $S$ the zero-spin
+equations and Cauchy--Schwarz bound the unfiltered spin sum by
+$(1-t)\sqrt{(1+t)^2+2}$. Combining the two estimates in
+\texttt{Triplet.frameBudget} yields $\sum_S\norm{Fh}^2\le1+t$.
+Thus the total is at most $(1-qt+q(1+t))/2=(1+q)/2\le5/8$.
+
+\section*{A six-mode optimum}
+The six-mode analyzer is the example of \#857. With signal columns first
+and ancilla columns last, the interferometer is
+\[
+ U=\frac12\begin{pmatrix}
+ 1&0&0&1&1&1\\1&0&0&1&-1&-1\\0&1&-1&0&1&-1\\0&1&-1&0&-1&1\\
+ 1&1&1&-1&0&0\\1&-1&-1&-1&0&0
+ \end{pmatrix}.
+\]
+The last two columns supply independent photons. The first four rows form the
+footprint. For each ordered tuple let $M_{rs}$ be the permanent of the
+corresponding rows of $2U$ with the chosen two signal columns and both ancillary
+columns. Then $Z=M/(16\sqrt2\sqrt{12})$. Kernel evaluation over $6^4$ tuples
+gives $\sum |\det M|=7680$, so any unambiguous rule scores at most
+$7680/12288=5/8$. With the standard Bell basis, declaring a label when all
+three other responses vanish yields $30720/49152=5/8$ exactly.
+\end{document}
